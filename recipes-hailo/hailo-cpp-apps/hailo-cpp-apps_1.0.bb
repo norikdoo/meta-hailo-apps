@@ -12,7 +12,7 @@ SRC_URI[onnx_postprocess.sha256sum] = "f3db663c64cfd43444cbaab64e2da94fa32dcca35
 SRCREV = "${AUTOREV}"
 PV = "1.0+git${SRCPV}"
 
-S = "${WORKDIR}/git"
+S = "${UNPACKDIR}/git"
 
 DEPENDS = " \
     cmake-native \
@@ -54,7 +54,7 @@ inherit pkgconfig cmake
 EXTRA_OECMAKE += "-DONNXRUNTIME_DIR=${STAGING_DIR_TARGET}/usr"
 
 do_configure:prepend() {
-    python3 ${WORKDIR}/fix-cmake-xtensor.py ${S}
+    python3 ${UNPACKDIR}/fix-cmake-xtensor.py ${S}
 }
 
 do_configure() {
@@ -98,7 +98,7 @@ do_install() {
         ${D}/root/hailo-apps/depth_estimation_stereo/
 
     # onnxrt_hailo_pipeline: install pre-fetched ONNX postprocess model
-    install -m 0644 ${WORKDIR}/onnxs/yolov8m-seg_post.onnx \
+    install -m 0644 ${UNPACKDIR}/onnxs/yolov8m-seg_post.onnx \
         ${D}/root/hailo-apps/onnxrt_hailo_pipeline/
 }
 
