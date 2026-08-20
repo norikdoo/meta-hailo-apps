@@ -6,6 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ec44867c99de13393426600248d2bedd"
 
 SRC_URI = "git://github.com/hailocs/hailo-apps-internal.git;protocol=https;branch=dev;submodules=1"
 SRC_URI += "file://fix-cmake-xtensor.py"
+SRC_URI += "file://0001-resources_manager-add-HailoRT-4.24.0-to-hailo8-comp.patch"
 SRC_URI += "https://hailo-csdata.s3.eu-west-2.amazonaws.com/resources/onnxs/yolov8m-seg_post.onnx;name=onnx_postprocess;subdir=onnxs"
 SRC_URI[onnx_postprocess.sha256sum] = "f3db663c64cfd43444cbaab64e2da94fa32dcca3514d45412a00ad8c8dfd4abd"
 

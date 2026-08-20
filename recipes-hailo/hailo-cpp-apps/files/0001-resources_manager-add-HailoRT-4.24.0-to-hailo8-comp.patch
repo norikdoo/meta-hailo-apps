@@ -1,0 +1,25 @@
+Add HailoRT 4.24.0 to the hailo8/8l Model Zoo compatibility map
+
+resources_manager.cpp does a strict exact-string lookup of the
+running HailoRT version against a hardcoded compat_8 map to pick a
+Model Zoo resource bundle. As of hailo-apps-internal@dev (58047c96,
+Jun 2026) the map still tops out at 4.23.0, so any hailo8/8l device
+running HailoRT 4.24.0 hits the "not compatible" error unconditionally
+even though 4.24.0 is a minor bump with no upstream Model Zoo change.
+
+Reuse the v2.18.0 bundle (same as 4.23.0) until upstream adds its own
+mapping for 4.24.0.
+
+Upstream-Status: Pending [not yet merged into hailocs/hailo-apps-internal]
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
+
+--- a/hailo_apps/cpp/common/resources_manager.cpp
++++ b/hailo_apps/cpp/common/resources_manager.cpp
+@@ -496,6 +496,7 @@
+ 
+     // hailo8/8l: 4.x -> v2.xx
+     static const std::unordered_map<std::string,std::string> compat_8 = {
++        {"4.24.0","v2.18.0"},
+         {"4.23.0","v2.18.0"},
+         {"4.22.0","v2.16.0"},
+         {"4.21.0","v2.15.0"},
